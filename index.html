@@ -3,25 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meal Picker</title>
+  <title>Mealio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="page-header">
-    <h1>Meal Picker</h1>
-    <p class="subtitle">Выбери блюда — получи список покупок</p>
+    <div class="page-header-top">
+      <div>
+        <h1>Mealio</h1>
+        <p class="subtitle">Выбери блюда — получи общий список покупок</p>
+      </div>
+      <button type="button" class="icon-reset-btn" id="reset-selection-btn" data-tooltip="Сброс" aria-label="Сбросить выбор блюд">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="1 4 1 10 7 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="category-bar" id="category-bar"></nav>
   </header>
 
-  <main>
-    <section id="dish-list" class="dish-list"></section>
+  <div class="layout">
+    <main class="catalog">
+      <section id="dish-list" class="dish-list"></section>
+    </main>
 
-    <section id="shopping-list" class="shopping-list">
-      <h2>Список покупок</h2>
-      <p id="shopping-empty" class="empty-hint">Выбери хотя бы одно блюдо, чтобы увидеть список покупок.</p>
-      <ul id="shopping-items" class="shopping-items"></ul>
-      <ul id="shopping-to-taste" class="shopping-to-taste"></ul>
-    </section>
-  </main>
+    <aside class="shopping-sidebar">
+      <div class="shopping-panel">
+        <div class="shopping-panel-header">
+          <h2>Список покупок</h2>
+          <button type="button" class="icon-reset-btn" id="reset-shopping-desktop" data-tooltip="Сброс" aria-label="Сбросить отметки в списке покупок">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="1 4 1 10 7 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="shopping-meta" id="shopping-meta-desktop"></p>
+        <div class="shopping-dish-names" id="shopping-dish-names-desktop"></div>
+        <p class="empty-hint" id="shopping-empty-desktop">Выберите блюда, и здесь появится общий список покупок.</p>
+        <div class="shopping-scroll">
+          <ul class="shopping-items" id="shopping-items-desktop"></ul>
+          <ul class="shopping-to-taste" id="shopping-to-taste-desktop"></ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="mobile-bar" id="mobile-bar">
+    <span id="mobile-bar-text">Выбрано: 0 блюд</span>
+    <button type="button" id="mobile-bar-btn">Список покупок</button>
+  </div>
+
+  <div class="mobile-overlay hidden" id="mobile-overlay">
+    <div class="mobile-overlay-panel">
+      <div class="mobile-overlay-header">
+        <h2>Список покупок</h2>
+        <div class="mobile-overlay-header-actions">
+          <button type="button" class="icon-reset-btn" id="reset-shopping-mobile" data-tooltip="Сброс" aria-label="Сбросить отметки в списке покупок">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="1 4 1 10 7 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="mobile-overlay-close" id="mobile-overlay-close" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
+      <p class="shopping-meta" id="shopping-meta-mobile"></p>
+      <div class="shopping-dish-names" id="shopping-dish-names-mobile"></div>
+      <p class="empty-hint" id="shopping-empty-mobile">Выберите блюда, и здесь появится общий список покупок.</p>
+      <div class="shopping-scroll">
+        <ul class="shopping-items" id="shopping-items-mobile"></ul>
+        <ul class="shopping-to-taste" id="shopping-to-taste-mobile"></ul>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
