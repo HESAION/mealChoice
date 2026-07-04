@@ -1,0 +1,837 @@
+[
+  {
+    "id": "coffee-croissant",
+    "name": "Кофе с круассаном",
+    "category": "coffee",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 5,
+    "tags": ["классика", "к завтраку"],
+    "image": "images/combinations/coffee-croissant.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "croissant", "name": "круассан", "amount": 2, "unit": "шт" }
+    ],
+    "note": "Круассан можно слегка подогреть в духовке 3–4 минуты"
+  },
+  {
+    "id": "coffee-dark-chocolate",
+    "name": "Кофе с тёмным шоколадом",
+    "category": "coffee",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/coffee-dark-chocolate.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "dark-chocolate", "name": "шоколад тёмный", "amount": 50, "unit": "г" }
+    ],
+    "note": "Шоколад от 70% какао лучше всего раскрывает вкус эспрессо"
+  },
+  {
+    "id": "coffee-syrniki",
+    "name": "Кофе с сырниками",
+    "category": "coffee",
+    "occasion": ["breakfast"],
+    "prepTime": 5,
+    "tags": ["к завтраку", "сытное"],
+    "image": "images/combinations/coffee-syrniki.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "syrniki", "name": "сырники готовые", "amount": 250, "unit": "г" },
+      { "id": "sour-cream", "name": "сметана", "amount": 50, "unit": "г" }
+    ],
+    "note": "Готовые сырники разогреть на сковороде или в микроволновке"
+  },
+  {
+    "id": "coffee-toast-honey-cheese",
+    "name": "Кофе с тостом, мёдом и сыром",
+    "category": "coffee",
+    "occasion": ["breakfast"],
+    "prepTime": 5,
+    "tags": ["к завтраку"],
+    "image": "images/combinations/coffee-toast-honey-cheese.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "honey", "name": "мёд", "amount": 30, "unit": "г" },
+      { "id": "hard-cheese", "name": "сыр твёрдый", "amount": 60, "unit": "г" }
+    ],
+    "note": "Сочетание сладкого мёда и солоноватого сыра на тёплом тосте"
+  },
+  {
+    "id": "coffee-cookies",
+    "name": "Кофе с печеньем",
+    "category": "coffee",
+    "occasion": ["snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "быстро"],
+    "image": "images/combinations/coffee-cookies.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "cookies", "name": "печенье", "amount": 100, "unit": "г" }
+    ],
+    "note": "Песочное печенье приятно макать в кофе с молоком"
+  },
+  {
+    "id": "coffee-cottage-honey",
+    "name": "Кофе с творожным десертом",
+    "category": "coffee",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 5,
+    "tags": ["полезно", "сладкое"],
+    "image": "images/combinations/coffee-cottage-honey.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 20, "unit": "г" }
+    ],
+    "note": "Творог смешать с мёдом до кремовой текстуры"
+  },
+  {
+    "id": "coffee-walnut-honey",
+    "name": "Кофе с орехами и мёдом",
+    "category": "coffee",
+    "occasion": ["snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/coffee-walnut-honey.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "walnut", "name": "грецкий орех", "amount": 50, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 20, "unit": "г" }
+    ],
+    "note": "Орехи можно слегка подсушить на сухой сковороде"
+  },
+  {
+    "id": "tea-cookies",
+    "name": "Чай с печеньем",
+    "category": "tea",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "классика"],
+    "image": "images/combinations/tea-cookies.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "cookies", "name": "печенье", "amount": 150, "unit": "г" }
+    ],
+    "note": "К чёрному чаю подходит любое печенье, к зелёному — менее сладкое"
+  },
+  {
+    "id": "tea-gingerbread",
+    "name": "Чай с пряниками",
+    "category": "tea",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/tea-gingerbread.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "gingerbread", "name": "пряники", "amount": 150, "unit": "г" }
+    ],
+    "note": "Пряники особенно хороши с крепким чёрным чаем"
+  },
+  {
+    "id": "tea-zefir",
+    "name": "Чай с зефиром",
+    "category": "tea",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/tea-zefir.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "zefir", "name": "зефир", "amount": 100, "unit": "г" }
+    ],
+    "note": "Зефир не перебивает вкус чая — классика чаепития"
+  },
+  {
+    "id": "tea-dark-chocolate",
+    "name": "Чай с шоколадом",
+    "category": "tea",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/tea-dark-chocolate.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "dark-chocolate", "name": "шоколад тёмный", "amount": 50, "unit": "г" }
+    ],
+    "note": "Пара долек шоколада к терпкому чаю — то, что нужно вечером"
+  },
+  {
+    "id": "tea-honey-lemon",
+    "name": "Чай с мёдом и лимоном",
+    "category": "tea",
+    "occasion": ["evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/tea-honey-lemon.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 30, "unit": "г" },
+      { "id": "lemon", "name": "лимон", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Мёд добавляйте в слегка остывший чай, чтобы сохранить пользу"
+  },
+  {
+    "id": "tea-jam-bread",
+    "name": "Чай с вареньем и хлебом",
+    "category": "tea",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "по-домашнему"],
+    "image": "images/combinations/tea-jam-bread.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "jam", "name": "варенье", "amount": 60, "unit": "г" },
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" }
+    ],
+    "note": "Свежий белый хлеб с вареньем — вкус детства"
+  },
+  {
+    "id": "tea-dried-fruits",
+    "name": "Чай с сухофруктами",
+    "category": "tea",
+    "occasion": ["snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/tea-dried-fruits.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "dried-fruits", "name": "сухофрукты", "amount": 100, "unit": "г" }
+    ],
+    "note": "Курага, чернослив и финики заменяют конфеты к чаю"
+  },
+  {
+    "id": "kefir-gingerbread",
+    "name": "Кефир с пряниками",
+    "category": "kefir",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["быстро", "сладкое", "без готовки"],
+    "image": "images/combinations/kefir-gingerbread.webp",
+    "items": [
+      { "id": "kefir", "name": "кефир", "amount": 500, "unit": "мл" },
+      { "id": "gingerbread", "name": "пряники", "amount": 150, "unit": "г" }
+    ],
+    "note": "Кефир лучше подавать охлаждённым"
+  },
+  {
+    "id": "kefir-oat-cookies",
+    "name": "Кефир с овсяным печеньем",
+    "category": "kefir",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/kefir-oat-cookies.webp",
+    "items": [
+      { "id": "kefir", "name": "кефир", "amount": 500, "unit": "мл" },
+      { "id": "oat-cookies", "name": "печенье овсяное", "amount": 100, "unit": "г" }
+    ],
+    "note": "Овсяное печенье можно макать прямо в стакан"
+  },
+  {
+    "id": "kefir-zefir",
+    "name": "Кефир с зефиром",
+    "category": "kefir",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/kefir-zefir.webp",
+    "items": [
+      { "id": "kefir", "name": "кефир", "amount": 250, "unit": "мл" },
+      { "id": "zefir", "name": "зефир", "amount": 80, "unit": "г" }
+    ],
+    "note": "Лёгкий вечерний перекус без тяжести"
+  },
+  {
+    "id": "kefir-banana",
+    "name": "Кефир с бананом",
+    "category": "kefir",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/kefir-banana.webp",
+    "items": [
+      { "id": "kefir", "name": "кефир", "amount": 250, "unit": "мл" },
+      { "id": "banana", "name": "банан", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Можно взбить блендером в смузи за 30 секунд"
+  },
+  {
+    "id": "kefir-bun",
+    "name": "Кефир с булочкой",
+    "category": "kefir",
+    "occasion": ["snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "по-домашнему"],
+    "image": "images/combinations/kefir-bun.webp",
+    "items": [
+      { "id": "kefir", "name": "кефир", "amount": 250, "unit": "мл" },
+      { "id": "bun", "name": "булочка", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Свежая сдобная булочка со стаканом холодного кефира"
+  },
+  {
+    "id": "kefir-honey",
+    "name": "Кефир с мёдом",
+    "category": "kefir",
+    "occasion": ["evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/kefir-honey.webp",
+    "items": [
+      { "id": "kefir", "name": "кефир", "amount": 250, "unit": "мл" },
+      { "id": "honey", "name": "мёд", "amount": 20, "unit": "г" }
+    ],
+    "note": "Размешайте ложку мёда в стакане кефира — мягкий вечерний вариант"
+  },
+  {
+    "id": "yogurt-berries-granola",
+    "name": "Йогурт с ягодами и гранолой",
+    "category": "yogurt",
+    "occasion": ["breakfast"],
+    "prepTime": 5,
+    "tags": ["к завтраку", "полезно"],
+    "image": "images/combinations/yogurt-berries-granola.webp",
+    "items": [
+      { "id": "plain-yogurt", "name": "йогурт натуральный", "amount": 300, "unit": "г" },
+      { "id": "berries", "name": "ягоды", "amount": 150, "unit": "г" },
+      { "id": "granola", "name": "гранола", "amount": 60, "unit": "г" }
+    ],
+    "note": "Гранолу добавляйте перед подачей, чтобы осталась хрустящей"
+  },
+  {
+    "id": "yogurt-banana",
+    "name": "Йогурт с бананом",
+    "category": "yogurt",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "быстро"],
+    "image": "images/combinations/yogurt-banana.webp",
+    "items": [
+      { "id": "plain-yogurt", "name": "йогурт натуральный", "amount": 200, "unit": "г" },
+      { "id": "banana", "name": "банан", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Нарезать банан кружочками прямо в стаканчик йогурта"
+  },
+  {
+    "id": "yogurt-granola-honey",
+    "name": "Йогурт с гранолой и мёдом",
+    "category": "yogurt",
+    "occasion": ["breakfast"],
+    "prepTime": 0,
+    "tags": ["к завтраку", "быстро"],
+    "image": "images/combinations/yogurt-granola-honey.webp",
+    "items": [
+      { "id": "plain-yogurt", "name": "йогурт натуральный", "amount": 200, "unit": "г" },
+      { "id": "granola", "name": "гранола", "amount": 60, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 20, "unit": "г" }
+    ],
+    "note": "Полить мёдом сверху тонкой струйкой"
+  },
+  {
+    "id": "yogurt-walnut-honey",
+    "name": "Йогурт с орехами и мёдом",
+    "category": "yogurt",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["полезно", "без готовки"],
+    "image": "images/combinations/yogurt-walnut-honey.webp",
+    "items": [
+      { "id": "plain-yogurt", "name": "йогурт натуральный", "amount": 200, "unit": "г" },
+      { "id": "walnut", "name": "грецкий орех", "amount": 40, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 20, "unit": "г" }
+    ],
+    "note": "Греческая классика: густой йогурт, орехи и мёд"
+  },
+  {
+    "id": "yogurt-apple-cinnamon",
+    "name": "Йогурт с яблоком и корицей",
+    "category": "yogurt",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 5,
+    "tags": ["полезно"],
+    "image": "images/combinations/yogurt-apple-cinnamon.webp",
+    "items": [
+      { "id": "plain-yogurt", "name": "йогурт натуральный", "amount": 200, "unit": "г" },
+      { "id": "apple", "name": "яблоко", "amount": 1, "unit": "шт" },
+      { "id": "cinnamon", "name": "корица", "amount": 2, "unit": "г" }
+    ],
+    "note": "Яблоко нарезать кубиками и присыпать корицей"
+  },
+  {
+    "id": "yogurt-berries",
+    "name": "Йогурт с ягодами",
+    "category": "yogurt",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "лёгкое"],
+    "image": "images/combinations/yogurt-berries.webp",
+    "items": [
+      { "id": "plain-yogurt", "name": "йогурт натуральный", "amount": 200, "unit": "г" },
+      { "id": "berries", "name": "ягоды", "amount": 150, "unit": "г" }
+    ],
+    "note": "Подойдут и свежие, и размороженные ягоды"
+  },
+  {
+    "id": "cottage-cheese-honey",
+    "name": "Творог с мёдом",
+    "category": "cottage",
+    "occasion": ["breakfast", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/cottage-cheese-honey.webp",
+    "items": [
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 30, "unit": "г" }
+    ],
+    "note": "Простой белковый завтрак или лёгкий ужин"
+  },
+  {
+    "id": "cottage-cheese-sour-cream",
+    "name": "Творог со сметаной и сахаром",
+    "category": "cottage",
+    "occasion": ["breakfast"],
+    "prepTime": 0,
+    "tags": ["без готовки", "классика"],
+    "image": "images/combinations/cottage-cheese-sour-cream.webp",
+    "items": [
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "sour-cream", "name": "сметана", "amount": 50, "unit": "г" },
+      { "id": "sugar", "name": "сахар", "amount": 15, "unit": "г" }
+    ],
+    "note": "Классика: перемешать и есть ложкой"
+  },
+  {
+    "id": "cottage-cheese-berries",
+    "name": "Творог с ягодами",
+    "category": "cottage",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/cottage-cheese-berries.webp",
+    "items": [
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "berries", "name": "ягоды", "amount": 100, "unit": "г" }
+    ],
+    "note": "Ягоды слегка размять вилкой — получится творожный десерт"
+  },
+  {
+    "id": "cottage-cheese-banana",
+    "name": "Творог с бананом",
+    "category": "cottage",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сытное"],
+    "image": "images/combinations/cottage-cheese-banana.webp",
+    "items": [
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "banana", "name": "банан", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Сытный перекус после тренировки"
+  },
+  {
+    "id": "cottage-cheese-walnut-honey",
+    "name": "Творог с орехами и мёдом",
+    "category": "cottage",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/cottage-cheese-walnut-honey.webp",
+    "items": [
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "walnut", "name": "грецкий орех", "amount": 40, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 20, "unit": "г" }
+    ],
+    "note": "Орехи крупно порубить, мёдом полить сверху"
+  },
+  {
+    "id": "cottage-cheese-jam",
+    "name": "Творог с вареньем",
+    "category": "cottage",
+    "occasion": ["breakfast", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/cottage-cheese-jam.webp",
+    "items": [
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "jam", "name": "варенье", "amount": 50, "unit": "г" }
+    ],
+    "note": "Особенно вкусно с вишнёвым или абрикосовым вареньем"
+  },
+  {
+    "id": "bread-cheese",
+    "name": "Хлеб с сыром",
+    "category": "bread",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "классика"],
+    "image": "images/combinations/bread-cheese.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "hard-cheese", "name": "сыр твёрдый", "amount": 80, "unit": "г" }
+    ],
+    "note": "Самый простой бутерброд — быстрее не бывает"
+  },
+  {
+    "id": "bread-ham-cheese",
+    "name": "Хлеб с ветчиной и сыром",
+    "category": "bread",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 5,
+    "tags": ["сытное"],
+    "image": "images/combinations/bread-ham-cheese.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "ham", "name": "ветчина", "amount": 100, "unit": "г" },
+      { "id": "hard-cheese", "name": "сыр твёрдый", "amount": 60, "unit": "г" }
+    ],
+    "note": "Можно подогреть на сковороде до расплавления сыра"
+  },
+  {
+    "id": "bread-cream-cheese-salmon",
+    "name": "Хлеб с творожным сыром и лососем",
+    "category": "bread",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 5,
+    "tags": ["праздничное"],
+    "image": "images/combinations/bread-cream-cheese-salmon.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "cream-cheese", "name": "сыр сливочный", "amount": 100, "unit": "г" },
+      { "id": "salmon", "name": "лосось", "amount": 100, "unit": "г" }
+    ],
+    "note": "Со слабосолёным лососем и каплей лимонного сока"
+  },
+  {
+    "id": "bread-avocado",
+    "name": "Хлеб с авокадо",
+    "category": "bread",
+    "occasion": ["breakfast"],
+    "prepTime": 5,
+    "tags": ["полезно"],
+    "image": "images/combinations/bread-avocado.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "avocado", "name": "авокадо", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Авокадо размять вилкой, посолить и поперчить"
+  },
+  {
+    "id": "bread-butter-honey",
+    "name": "Хлеб с маслом и мёдом",
+    "category": "bread",
+    "occasion": ["breakfast"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/bread-butter-honey.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "butter", "name": "сливочное масло", "amount": 30, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 30, "unit": "г" }
+    ],
+    "note": "Масло комнатной температуры намазывается ровнее"
+  },
+  {
+    "id": "bread-peanut-butter",
+    "name": "Хлеб с арахисовой пастой",
+    "category": "bread",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сытное"],
+    "image": "images/combinations/bread-peanut-butter.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "peanut-butter", "name": "арахисовая паста", "amount": 60, "unit": "г" }
+    ],
+    "note": "Для сладкой версии добавьте сверху кружочки банана"
+  },
+  {
+    "id": "bread-cream-cheese-cucumber",
+    "name": "Хлеб с творожным сыром и огурцом",
+    "category": "bread",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 5,
+    "tags": ["лёгкое"],
+    "image": "images/combinations/bread-cream-cheese-cucumber.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "cream-cheese", "name": "сыр сливочный", "amount": 80, "unit": "г" },
+      { "id": "cucumber", "name": "огурец", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Огурец нарезать тонкими кружочками поверх сыра"
+  },
+  {
+    "id": "apple-peanut-butter",
+    "name": "Яблоко с арахисовой пастой",
+    "category": "fruit",
+    "occasion": ["snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно"],
+    "image": "images/combinations/apple-peanut-butter.webp",
+    "items": [
+      { "id": "apple", "name": "яблоко", "amount": 1, "unit": "шт" },
+      { "id": "peanut-butter", "name": "арахисовая паста", "amount": 40, "unit": "г" }
+    ],
+    "note": "Яблоко нарезать дольками и макать в пасту"
+  },
+  {
+    "id": "cheese-grapes",
+    "name": "Сыр с виноградом",
+    "category": "fruit",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "праздничное"],
+    "image": "images/combinations/cheese-grapes.webp",
+    "items": [
+      { "id": "hard-cheese", "name": "сыр твёрдый", "amount": 100, "unit": "г" },
+      { "id": "grapes", "name": "виноград", "amount": 200, "unit": "г" }
+    ],
+    "note": "Мини сырная тарелка: сладкий виноград и солёный сыр"
+  },
+  {
+    "id": "banana-dark-chocolate",
+    "name": "Банан с шоколадом",
+    "category": "fruit",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/banana-dark-chocolate.webp",
+    "items": [
+      { "id": "banana", "name": "банан", "amount": 2, "unit": "шт" },
+      { "id": "dark-chocolate", "name": "шоколад тёмный", "amount": 30, "unit": "г" }
+    ],
+    "note": "Кружочки банана с кусочком шоколада — быстрый десерт"
+  },
+  {
+    "id": "pear-cheese",
+    "name": "Груша с сыром",
+    "category": "fruit",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "праздничное"],
+    "image": "images/combinations/pear-cheese.webp",
+    "items": [
+      { "id": "pear", "name": "груша", "amount": 2, "unit": "шт" },
+      { "id": "hard-cheese", "name": "сыр твёрдый", "amount": 80, "unit": "г" }
+    ],
+    "note": "Спелая груша отлично сочетается с выдержанным сыром"
+  },
+  {
+    "id": "fruit-plate",
+    "name": "Фруктовая тарелка",
+    "category": "fruit",
+    "occasion": ["snack"],
+    "prepTime": 5,
+    "tags": ["полезно", "лёгкое"],
+    "image": "images/combinations/fruit-plate.webp",
+    "items": [
+      { "id": "apple", "name": "яблоко", "amount": 1, "unit": "шт" },
+      { "id": "banana", "name": "банан", "amount": 1, "unit": "шт" },
+      { "id": "grapes", "name": "виноград", "amount": 200, "unit": "г" }
+    ],
+    "note": "Нарезать и подать на общей тарелке"
+  },
+  {
+    "id": "orange-dark-chocolate",
+    "name": "Апельсин с шоколадом",
+    "category": "fruit",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "сладкое"],
+    "image": "images/combinations/orange-dark-chocolate.webp",
+    "items": [
+      { "id": "orange", "name": "апельсин", "amount": 2, "unit": "шт" },
+      { "id": "dark-chocolate", "name": "шоколад тёмный", "amount": 30, "unit": "г" }
+    ],
+    "note": "Цитрус и тёмный шоколад — проверенная пара"
+  },
+  {
+    "id": "banana-walnut-honey",
+    "name": "Банан с орехами и мёдом",
+    "category": "fruit",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 5,
+    "tags": ["полезно", "сладкое"],
+    "image": "images/combinations/banana-walnut-honey.webp",
+    "items": [
+      { "id": "banana", "name": "банан", "amount": 1, "unit": "шт" },
+      { "id": "walnut", "name": "грецкий орех", "amount": 30, "unit": "г" },
+      { "id": "honey", "name": "мёд", "amount": 15, "unit": "г" }
+    ],
+    "note": "Нарезать банан, посыпать орехами и полить мёдом"
+  },
+  {
+    "id": "nuts-dried-fruits",
+    "name": "Орехи с сухофруктами",
+    "category": "snack",
+    "occasion": ["snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "полезно", "в дорогу"],
+    "image": "images/combinations/nuts-dried-fruits.webp",
+    "items": [
+      { "id": "nuts", "name": "орехи", "amount": 100, "unit": "г" },
+      { "id": "dried-fruits", "name": "сухофрукты", "amount": 100, "unit": "г" }
+    ],
+    "note": "Смешайте и держите под рукой — идеально в дорогу"
+  },
+  {
+    "id": "crackers-cheese",
+    "name": "Крекеры с сыром",
+    "category": "snack",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки"],
+    "image": "images/combinations/crackers-cheese.webp",
+    "items": [
+      { "id": "crackers", "name": "крекеры", "amount": 100, "unit": "г" },
+      { "id": "hard-cheese", "name": "сыр твёрдый", "amount": 80, "unit": "г" }
+    ],
+    "note": "Сыр нарезать тонкими пластинками по размеру крекера"
+  },
+  {
+    "id": "milk-cookies",
+    "name": "Молоко с печеньем",
+    "category": "snack",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "классика"],
+    "image": "images/combinations/milk-cookies.webp",
+    "items": [
+      { "id": "milk", "name": "молоко", "amount": 250, "unit": "мл" },
+      { "id": "cookies", "name": "печенье", "amount": 100, "unit": "г" }
+    ],
+    "note": "Холодное молоко и печенье — вечная классика"
+  },
+  {
+    "id": "eggs-bread",
+    "name": "Варёные яйца с хлебом",
+    "category": "snack",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 10,
+    "tags": ["сытное", "белковое"],
+    "image": "images/combinations/eggs-bread.webp",
+    "items": [
+      { "id": "egg", "name": "яйцо куриное", "amount": 2, "unit": "шт" },
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" }
+    ],
+    "note": "Яйца варить 8–9 минут для крутого желтка"
+  },
+  {
+    "id": "tuna-crackers",
+    "name": "Тунец с крекерами",
+    "category": "snack",
+    "occasion": ["snack"],
+    "prepTime": 5,
+    "tags": ["белковое", "сытное"],
+    "image": "images/combinations/tuna-crackers.webp",
+    "items": [
+      { "id": "canned-tuna", "name": "тунец консервированный", "amount": 150, "unit": "г" },
+      { "id": "crackers", "name": "крекеры", "amount": 80, "unit": "г" }
+    ],
+    "note": "Тунец размять вилкой и выкладывать на крекеры"
+  },
+  {
+    "id": "banana-nuts",
+    "name": "Банан с орехами",
+    "category": "snack",
+    "occasion": ["snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "в дорогу"],
+    "image": "images/combinations/banana-nuts.webp",
+    "items": [
+      { "id": "banana", "name": "банан", "amount": 1, "unit": "шт" },
+      { "id": "nuts", "name": "орехи", "amount": 50, "unit": "г" }
+    ],
+    "note": "Быстрая энергия перед прогулкой или тренировкой"
+  },
+  {
+    "id": "coffee-banana-bread",
+    "name": "Кофе с банановым хлебом",
+    "category": "coffee",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["сладкое", "к завтраку"],
+    "image": "images/combinations/coffee-banana-bread.webp",
+    "items": [
+      { "id": "coffee", "name": "кофе", "amount": 20, "unit": "г" },
+      { "id": "banana-bread", "name": "банановый хлеб", "amount": 150, "unit": "г" }
+    ],
+    "note": "Ломтик бананового хлеба можно слегка подрумянить на сковороде"
+  },
+  {
+    "id": "tea-bun-butter",
+    "name": "Чай с булочкой и маслом",
+    "category": "tea",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["без готовки", "по-домашнему"],
+    "image": "images/combinations/tea-bun-butter.webp",
+    "items": [
+      { "id": "tea", "name": "чай", "amount": 10, "unit": "г" },
+      { "id": "bun", "name": "булочка", "amount": 1, "unit": "шт" },
+      { "id": "butter", "name": "сливочное масло", "amount": 20, "unit": "г" }
+    ],
+    "note": "Тёплая булочка с маслом тает во рту"
+  },
+  {
+    "id": "kefir-cookies",
+    "name": "Кефир с печеньем",
+    "category": "kefir",
+    "occasion": ["snack", "evening"],
+    "prepTime": 0,
+    "tags": ["без готовки", "быстро"],
+    "image": "images/combinations/kefir-cookies.webp",
+    "items": [
+      { "id": "kefir", "name": "кефир", "amount": 250, "unit": "мл" },
+      { "id": "cookies", "name": "печенье", "amount": 100, "unit": "г" }
+    ],
+    "note": "Простой перекус перед сном"
+  },
+  {
+    "id": "yogurt-dried-fruits-nuts",
+    "name": "Йогурт с сухофруктами и орехами",
+    "category": "yogurt",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 0,
+    "tags": ["полезно", "без готовки"],
+    "image": "images/combinations/yogurt-dried-fruits-nuts.webp",
+    "items": [
+      { "id": "plain-yogurt", "name": "йогурт натуральный", "amount": 200, "unit": "г" },
+      { "id": "dried-fruits", "name": "сухофрукты", "amount": 50, "unit": "г" },
+      { "id": "nuts", "name": "орехи", "amount": 30, "unit": "г" }
+    ],
+    "note": "Сухофрукты крупно порезать, орехи порубить"
+  },
+  {
+    "id": "cottage-cheese-raisins-sour-cream",
+    "name": "Творог с изюмом и сметаной",
+    "category": "cottage",
+    "occasion": ["breakfast"],
+    "prepTime": 0,
+    "tags": ["без готовки", "классика"],
+    "image": "images/combinations/cottage-cheese-raisins-sour-cream.webp",
+    "items": [
+      { "id": "cottage-cheese", "name": "творог", "amount": 200, "unit": "г" },
+      { "id": "raisins", "name": "изюм", "amount": 40, "unit": "г" },
+      { "id": "sour-cream", "name": "сметана", "amount": 50, "unit": "г" }
+    ],
+    "note": "Изюм предварительно запарить кипятком на 5 минут"
+  },
+  {
+    "id": "bread-egg-tomato",
+    "name": "Хлеб с яйцом и помидором",
+    "category": "bread",
+    "occasion": ["breakfast", "snack"],
+    "prepTime": 10,
+    "tags": ["сытное"],
+    "image": "images/combinations/bread-egg-tomato.webp",
+    "items": [
+      { "id": "bread", "name": "хлеб", "amount": 2, "unit": "шт" },
+      { "id": "egg", "name": "яйцо куриное", "amount": 2, "unit": "шт" },
+      { "id": "tomato", "name": "помидор", "amount": 1, "unit": "шт" }
+    ],
+    "note": "Варёное яйцо и помидор кружочками на хлеб"
+  }
+]

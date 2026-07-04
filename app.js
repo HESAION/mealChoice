@@ -1,9 +1,12 @@
-const STORAGE_KEY = "mealPicker.selectedDishIds";
+const DISH_STORAGE_KEY = "mealPicker.selectedDishIds";
+const COMBO_STORAGE_KEY = "mealPicker.selectedCombinationIds";
 const HAVE_STORAGE_KEY = "mealPicker.haveAmounts";
 const TOTASTE_STORAGE_KEY = "mealPicker.toTasteDone";
 const SERVINGS_STORAGE_KEY = "mealPicker.servingsOverrides";
 
 const MAX_SERVINGS = 20;
+const PAGE_SIZE = 24; // карточек за одну порцию рендера
+const EAGER_IMAGE_COUNT = 6; // первые картинки грузим сразу (они в первом экране)
 
 const DIFFICULTY_LABELS = {
   easy: "Легко",
@@ -11,7 +14,7 @@ const DIFFICULTY_LABELS = {
   hard: "Сложно",
 };
 
-const CATEGORY_LABELS = {
+const DISH_CATEGORY_LABELS = {
   all: "Все",
   breakfast: "Завтраки",
   soup: "Супы",
@@ -20,6 +23,18 @@ const CATEGORY_LABELS = {
   salad: "Салаты",
   snack: "Закуски",
   dessert: "Десерты",
+};
+
+const COMBO_CATEGORY_LABELS = {
+  all: "Все",
+  coffee: "К кофе",
+  tea: "К чаю",
+  kefir: "С кефиром",
+  yogurt: "С йогуртом",
+  cottage: "С творогом",
+  bread: "С хлебом",
+  fruit: "Фрукты и дополнения",
+  snack: "Быстрые перекусы",
 };
 
 const CHECK_ICON = `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -31,68 +46,47 @@ const CHEVRON_ICON = `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.
 </svg>`;
 
 let dishes = [];
-let selectedIds = loadSelection();
-let currentCategory = "all";
-let haveAmounts = loadHaveAmounts(); // key `${ingredientId}|${unit}` -> количество, которое уже есть дома
-let toTasteDone = loadToTasteDone(); // id ингредиентов "по вкусу", отмеченных как готовые
-let servingsOverrides = loadServingsOverrides(); // dishId -> порций для пересчёта продуктов
-let expandedId = null; // id блюда, чей рецепт сейчас развёрнут поверх сетки (одновременно только один)
+let combinations = [];
+let activeSection = "dishes"; // "dishes" | "combos"
+let currentDishCategory = "all";
+let currentComboCategory = "all";
+let visibleCount = PAGE_SIZE; // сколько карточек активного раздела сейчас отрисовано
+let selectedDishIds = loadIdSet(DISH_STORAGE_KEY);
+let selectedComboIds = loadIdSet(COMBO_STORAGE_KEY);
+let haveAmounts = loadMap(HAVE_STORAGE_KEY); // `${productId}|${unit}` -> сколько уже есть дома
+let toTasteDone = loadIdSet(TOTASTE_STORAGE_KEY); // отмеченные позиции "по вкусу"
+let servingsOverrides = loadMap(SERVINGS_STORAGE_KEY); // dishId -> порций для пересчёта
+let expandedId = null; // блюдо, чей рецепт развёрнут поверх сетки (только в разделе блюд)
 
-function loadSelection() {
+/* ---------- localStorage helpers ---------- */
+
+function loadIdSet(key) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
+    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
     return new Set(Array.isArray(parsed) ? parsed : []);
   } catch {
     return new Set();
   }
 }
 
-function saveSelection() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...selectedIds]));
+function saveIdSet(key, set) {
+  localStorage.setItem(key, JSON.stringify([...set]));
 }
 
-function loadHaveAmounts() {
+function loadMap(key) {
   try {
-    const raw = localStorage.getItem(HAVE_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
+    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
     return new Map(Array.isArray(parsed) ? parsed : []);
   } catch {
     return new Map();
   }
 }
 
-function saveHaveAmounts() {
-  localStorage.setItem(HAVE_STORAGE_KEY, JSON.stringify([...haveAmounts.entries()]));
+function saveMap(key, map) {
+  localStorage.setItem(key, JSON.stringify([...map.entries()]));
 }
 
-function loadToTasteDone() {
-  try {
-    const raw = localStorage.getItem(TOTASTE_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveToTasteDone() {
-  localStorage.setItem(TOTASTE_STORAGE_KEY, JSON.stringify([...toTasteDone]));
-}
-
-function loadServingsOverrides() {
-  try {
-    const raw = localStorage.getItem(SERVINGS_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Map(Array.isArray(parsed) ? parsed : []);
-  } catch {
-    return new Map();
-  }
-}
-
-function saveServingsOverrides() {
-  localStorage.setItem(SERVINGS_STORAGE_KEY, JSON.stringify([...servingsOverrides.entries()]));
-}
+/* ---------- Servings scaling ---------- */
 
 function getEffectiveServings(dish) {
   return servingsOverrides.get(dish.id) || dish.servings;
@@ -100,7 +94,7 @@ function getEffectiveServings(dish) {
 
 // Масштабирование продуктов под изменённое число порций. Позиции "по вкусу"
 // (соль, перец и т.п.) намеренно НЕ масштабируются — их количество не растёт
-// линейно с числом порций, поэтому в модели данных у них нет числа вообще.
+// линейно с числом порций.
 function scaleIngredientAmount(ing, dish) {
   if (ing.unit === "по вкусу") return ing.amount;
   const ratio = getEffectiveServings(dish) / dish.servings;
@@ -113,57 +107,142 @@ function adjustServings(dish, delta) {
   const next = Math.min(MAX_SERVINGS, Math.max(1, getEffectiveServings(dish) + delta));
   if (next === getEffectiveServings(dish)) return;
   servingsOverrides.set(dish.id, next);
-  saveServingsOverrides();
+  saveMap(SERVINGS_STORAGE_KEY, servingsOverrides);
   renderExpandedOverlay();
   renderShoppingList();
 }
 
+/* ---------- Selection ---------- */
+
+// Точечно обновляет класс выбора у всех отрисованных копий карточки
+// (обычная в сетке, плейсхолдер, развёрнутая) — без пересоздания каталога,
+// чтобы не перезагружать картинки и не терять позицию прокрутки.
+function updateCardSelectionUI(attr, id, isSelected) {
+  document.querySelectorAll(`.dish-card[${attr}="${CSS.escape(id)}"]`).forEach((card) => {
+    card.classList.toggle("selected", isSelected);
+    if (card.getAttribute("role") === "checkbox") {
+      card.setAttribute("aria-checked", String(isSelected));
+    }
+  });
+}
+
 function toggleDish(id) {
-  if (selectedIds.has(id)) {
-    selectedIds.delete(id);
+  const willSelect = !selectedDishIds.has(id);
+  if (willSelect) {
+    selectedDishIds.add(id);
   } else {
-    selectedIds.add(id);
+    selectedDishIds.delete(id);
   }
-  saveSelection();
+  saveIdSet(DISH_STORAGE_KEY, selectedDishIds);
+  updateCardSelectionUI("data-dish-id", id, willSelect);
+  renderSectionTabs();
   renderCategoryBar();
-  renderDishList();
+  renderShoppingList();
+}
+
+function toggleCombination(id) {
+  const willSelect = !selectedComboIds.has(id);
+  if (willSelect) {
+    selectedComboIds.add(id);
+  } else {
+    selectedComboIds.delete(id);
+  }
+  saveIdSet(COMBO_STORAGE_KEY, selectedComboIds);
+  updateCardSelectionUI("data-combo-id", id, willSelect);
+  renderSectionTabs();
+  renderCategoryBar();
   renderShoppingList();
 }
 
 function resetSelection() {
-  selectedIds.clear();
-  saveSelection();
+  selectedDishIds.clear();
+  selectedComboIds.clear();
+  saveIdSet(DISH_STORAGE_KEY, selectedDishIds);
+  saveIdSet(COMBO_STORAGE_KEY, selectedComboIds);
   expandedId = null;
+  renderSectionTabs();
   renderCategoryBar();
-  renderDishList();
+  renderCatalog();
   renderShoppingList();
 }
 
 function resetShoppingAdjustments() {
   haveAmounts.clear();
-  saveHaveAmounts();
+  saveMap(HAVE_STORAGE_KEY, haveAmounts);
   toTasteDone.clear();
-  saveToTasteDone();
+  saveIdSet(TOTASTE_STORAGE_KEY, toTasteDone);
   renderShoppingList();
 }
 
 function toggleExpand(id, e) {
   e.stopPropagation();
   expandedId = expandedId === id ? null : id;
-  renderDishList();
+  renderCatalog();
+}
+
+/* ---------- Section tabs & categories ---------- */
+
+function renderSectionTabs() {
+  const tabs = document.getElementById("section-tabs");
+  const sections = [
+    ["dishes", "Блюда", selectedDishIds.size],
+    ["combos", "Сочетания", selectedComboIds.size],
+  ];
+  tabs.innerHTML = sections
+    .map(
+      ([key, label, count]) => `
+      <button type="button" class="section-tab ${key === activeSection ? "active" : ""}" data-section="${key}">
+        <span>${label}</span>
+        ${count > 0 ? `<span class="chip-badge">${count}</span>` : ""}
+      </button>`
+    )
+    .join("");
+
+  tabs.querySelectorAll(".section-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.section === activeSection) return;
+      activeSection = btn.dataset.section;
+      visibleCount = PAGE_SIZE;
+      expandedId = null;
+      renderSectionTabs();
+      renderCategoryBar();
+      renderCatalog();
+    });
+  });
+}
+
+function getCategoryLabels() {
+  return activeSection === "dishes" ? DISH_CATEGORY_LABELS : COMBO_CATEGORY_LABELS;
+}
+
+function getCurrentCategory() {
+  return activeSection === "dishes" ? currentDishCategory : currentComboCategory;
+}
+
+function setCurrentCategory(slug) {
+  if (activeSection === "dishes") {
+    currentDishCategory = slug;
+  } else {
+    currentComboCategory = slug;
+  }
 }
 
 function getSelectedCountForCategory(slug) {
-  if (slug === "all") return selectedIds.size;
-  return dishes.filter((d) => d.category === slug && selectedIds.has(d.id)).length;
+  if (activeSection === "dishes") {
+    if (slug === "all") return selectedDishIds.size;
+    return dishes.filter((d) => d.category === slug && selectedDishIds.has(d.id)).length;
+  }
+  if (slug === "all") return selectedComboIds.size;
+  return combinations.filter((c) => c.category === slug && selectedComboIds.has(c.id)).length;
 }
 
 function renderCategoryBar() {
   const bar = document.getElementById("category-bar");
-  bar.innerHTML = Object.entries(CATEGORY_LABELS)
+  const current = getCurrentCategory();
+  bar.innerHTML = Object.entries(getCategoryLabels())
     .map(([slug, label]) => {
       const count = getSelectedCountForCategory(slug);
-      return `<button type="button" class="category-chip ${slug === currentCategory ? "active" : ""}" data-category="${slug}">
+      return `<button type="button" class="category-chip ${slug === current ? "active" : ""}" data-category="${slug}">
         <span>${label}</span>
         ${count > 0 ? `<span class="chip-badge">${count}</span>` : ""}
       </button>`;
@@ -172,42 +251,59 @@ function renderCategoryBar() {
 
   bar.querySelectorAll(".category-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
-      currentCategory = btn.dataset.category;
+      setCurrentCategory(btn.dataset.category);
+      visibleCount = PAGE_SIZE; // сброс пагинации при смене категории
       renderCategoryBar();
-      renderDishList();
+      renderCatalog();
     });
   });
 }
 
-function getFilteredDishes() {
-  if (currentCategory === "all") return dishes;
-  return dishes.filter((d) => d.category === currentCategory);
+/* ---------- Catalog rendering ---------- */
+
+function getFilteredItems() {
+  if (activeSection === "dishes") {
+    return currentDishCategory === "all" ? dishes : dishes.filter((d) => d.category === currentDishCategory);
+  }
+  return currentComboCategory === "all"
+    ? combinations
+    : combinations.filter((c) => c.category === currentComboCategory);
 }
 
-function dishImageHTML(dish) {
+// index — позиция карточки в сетке: первые EAGER_IMAGE_COUNT грузятся сразу
+// (они в первом экране), остальные лениво; самая первая — с высоким приоритетом.
+function cardImageHTML(item, index) {
+  const lazy = index >= EAGER_IMAGE_COUNT ? 'loading="lazy"' : "";
+  const priority = index === 0 ? 'fetchpriority="high"' : "";
   return `
     <div class="dish-image">
-      <img src="${dish.image}" alt="${dish.name}" loading="lazy"
+      <img src="${item.image}" alt="${item.name}" width="800" height="600" ${lazy} ${priority}
         onerror="this.parentElement.classList.add('no-image'); this.remove();">
     </div>`;
 }
 
+function productCountLabel(n) {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return `${n} продукт`;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} продукта`;
+  return `${n} продуктов`;
+}
+
 function dishServingsControlHTML(dish) {
-  const effective = getEffectiveServings(dish);
   return `
     <div class="servings-control">
       <span class="servings-label">Порций для расчёта продуктов</span>
       <div class="servings-stepper">
         <button type="button" class="servings-btn" data-servings-action="dec" aria-label="Меньше порций">−</button>
-        <span class="servings-value">${effective}</span>
+        <span class="servings-value">${getEffectiveServings(dish)}</span>
         <button type="button" class="servings-btn" data-servings-action="inc" aria-label="Больше порций">+</button>
       </div>
     </div>`;
 }
 
 // Двухколоночная раскладка (продукты | рецепт) — так рецепт занимает меньше
-// высоты и обычно помещается на экране без внутренней прокрутки. Количество
-// продуктов пересчитывается под выбранное число порций (scaleIngredientAmount).
+// высоты и обычно помещается на экране без внутренней прокрутки.
 function dishRecipeHTML(dish) {
   return `
     <div class="dish-recipe">
@@ -231,11 +327,11 @@ function dishRecipeHTML(dish) {
     </div>`;
 }
 
-// mode: "normal" (обычная карточка в сетке) | "placeholder" (невидимая, только держит место в сетке,
-// пока настоящая карточка развёрнута поверх) | "expanded" (увеличенная карточка с рецептом)
-function renderDishCard(dish, mode = "normal") {
+// mode: "normal" | "placeholder" (невидимая, держит место в сетке под развёрнутой)
+// | "expanded" (увеличенная карточка с рецептом поверх сетки)
+function renderDishCard(dish, mode = "normal", index = -1) {
   const card = document.createElement("article");
-  const isSelected = selectedIds.has(dish.id);
+  const isSelected = selectedDishIds.has(dish.id);
   const isExpanded = mode === "expanded";
   const isPlaceholder = mode === "placeholder";
 
@@ -251,7 +347,7 @@ function renderDishCard(dish, mode = "normal") {
   }
 
   card.innerHTML = `
-    ${dishImageHTML(dish)}
+    ${cardImageHTML(dish, index)}
     <div class="dish-card-body">
       <div class="dish-check">${CHECK_ICON}</div>
       <h3 class="dish-name">${dish.name}</h3>
@@ -302,27 +398,85 @@ function renderDishCard(dish, mode = "normal") {
   return card;
 }
 
-function renderDishList() {
+function renderComboCard(combo, index) {
+  const card = document.createElement("article");
+  const isSelected = selectedComboIds.has(combo.id);
+
+  card.className = `dish-card combo-card ${isSelected ? "selected" : ""}`;
+  card.dataset.comboId = combo.id;
+  card.tabIndex = 0;
+  card.setAttribute("role", "checkbox");
+  card.setAttribute("aria-checked", String(isSelected));
+
+  const timeBadge = combo.prepTime > 0 ? `${combo.prepTime} мин` : "Без готовки";
+
+  card.innerHTML = `
+    ${cardImageHTML(combo, index)}
+    <div class="dish-card-body">
+      <div class="dish-check">${CHECK_ICON}</div>
+      <h3 class="dish-name">${combo.name}</h3>
+      <div class="dish-meta">
+        <span class="badge badge-time">${timeBadge}</span>
+        <span class="badge badge-servings">${productCountLabel(combo.items.length)}</span>
+      </div>
+      <div class="dish-tags">
+        ${combo.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+      </div>
+      <ul class="combo-items">
+        ${combo.items
+          .map((it) => `<li><span>${it.name}</span><span class="combo-amount">${it.amount} ${it.unit}</span></li>`)
+          .join("")}
+      </ul>
+      ${combo.note ? `<p class="combo-note">${combo.note}</p>` : ""}
+    </div>
+  `;
+
+  card.addEventListener("click", () => toggleCombination(combo.id));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleCombination(combo.id);
+    }
+  });
+
+  return card;
+}
+
+// Каталог рендерится порциями по PAGE_SIZE — при первом открытии браузер не
+// создаёт сотню карточек и не начинает грузить все картинки сразу.
+function renderCatalog() {
   const list = document.getElementById("dish-list");
   list.innerHTML = "";
 
-  const filtered = getFilteredDishes();
-  if (!filtered.some((d) => d.id === expandedId)) {
-    expandedId = null;
+  const filtered = getFilteredItems();
+  const slice = filtered.slice(0, visibleCount);
+
+  if (activeSection === "dishes") {
+    if (!slice.some((d) => d.id === expandedId)) {
+      expandedId = null;
+    }
+    slice.forEach((dish, i) => {
+      list.appendChild(renderDishCard(dish, dish.id === expandedId ? "placeholder" : "normal", i));
+    });
+    renderExpandedOverlay();
+  } else {
+    document.querySelectorAll(".expand-backdrop, .dish-card-expanded").forEach((el) => el.remove());
+    slice.forEach((combo, i) => list.appendChild(renderComboCard(combo, i)));
   }
 
-  filtered.forEach((dish) => {
-    list.appendChild(renderDishCard(dish, dish.id === expandedId ? "placeholder" : "normal"));
-  });
-
-  renderExpandedOverlay();
+  const btn = document.getElementById("load-more-btn");
+  const remaining = filtered.length - slice.length;
+  btn.classList.toggle("hidden", remaining <= 0);
+  if (remaining > 0) {
+    btn.textContent = `Показать ещё (${remaining})`;
+  }
 }
 
-// Развёрнутая карточка позиционируется fixed относительно окна (не документа),
-// растёт и в ширину, и в высоту от места клика, но всегда прижимается внутрь
-// видимой области экрана — прокручивать страницу, чтобы её увидеть, не нужно.
-// Плейсхолдер в сетке остаётся на месте карточки, поэтому соседние карточки
-// не сдвигаются.
+/* ---------- Expanded dish overlay ---------- */
+
+// Развёрнутая карточка позиционируется fixed относительно окна, растёт в обе
+// стороны от места клика и всегда прижимается внутрь видимой области экрана.
+// Плейсхолдер в сетке держит место — соседние карточки не сдвигаются.
 function renderExpandedOverlay() {
   document.querySelectorAll(".expand-backdrop, .dish-card-expanded").forEach((el) => el.remove());
 
@@ -341,7 +495,7 @@ function renderExpandedOverlay() {
   backdrop.className = "expand-backdrop";
   backdrop.addEventListener("click", () => {
     expandedId = null;
-    renderDishList();
+    renderCatalog();
   });
   document.body.appendChild(backdrop);
 
@@ -360,8 +514,7 @@ function renderExpandedOverlay() {
   expandedCard.style.top = `${margin}px`;
   document.body.appendChild(expandedCard);
 
-  // Меряем реальную высоту содержимого и прижимаем карточку внутрь экрана —
-  // предпочитаем позицию рядом с местом клика, но не даём вылезти за края.
+  // Меряем реальную высоту и прижимаем карточку внутрь экрана.
   const naturalHeight = expandedCard.scrollHeight;
   const finalHeight = Math.min(naturalHeight, maxHeight);
   const top = Math.min(Math.max(rect.top, margin), viewportH - finalHeight - margin);
@@ -369,30 +522,46 @@ function renderExpandedOverlay() {
   expandedCard.style.visibility = "visible";
 }
 
-// Агрегация: одинаковые ингредиенты (по ingredient.id и unit) из разных
-// блюд складываются, с учётом порций каждого блюда (scaleIngredientAmount).
-// Позиции "по вкусу" не суммируются по количеству — выводятся отдельным
-// списком без чисел.
+/* ---------- Shopping list (единая агрегация блюд и сочетаний) ---------- */
+
+// Приводит выбранные блюда (ingredients, с учётом порций) и выбранные
+// сочетания (items) к единому формату продукта {id, name, amount, unit}.
+function getSelectedProducts() {
+  const products = [];
+  dishes.forEach((dish) => {
+    if (!selectedDishIds.has(dish.id)) return;
+    dish.ingredients.forEach((ing) => {
+      products.push({ id: ing.id, name: ing.name, unit: ing.unit, amount: scaleIngredientAmount(ing, dish) });
+    });
+  });
+  combinations.forEach((combo) => {
+    if (!selectedComboIds.has(combo.id)) return;
+    combo.items.forEach((it) => {
+      products.push({ id: it.id, name: it.name, unit: it.unit, amount: it.amount });
+    });
+  });
+  return products;
+}
+
+// Агрегация: одинаковые продукты (по id и unit) из блюд и сочетаний
+// складываются в одну строку. Позиции "по вкусу" не суммируются по количеству —
+// выводятся отдельным списком без чисел.
 function buildShoppingList() {
-  const selectedDishes = dishes.filter((d) => selectedIds.has(d.id));
   const measured = new Map();
   const toTaste = new Map();
 
-  selectedDishes.forEach((dish) => {
-    dish.ingredients.forEach((ing) => {
-      if (ing.unit === "по вкусу") {
-        toTaste.set(ing.id, ing.name);
-        return;
-      }
-      const key = `${ing.id}|${ing.unit}`;
-      const existing = measured.get(key);
-      const amount = scaleIngredientAmount(ing, dish);
-      measured.set(key, {
-        id: ing.id,
-        name: ing.name,
-        unit: ing.unit,
-        amount: (existing ? existing.amount : 0) + amount,
-      });
+  getSelectedProducts().forEach((p) => {
+    if (p.unit === "по вкусу") {
+      toTaste.set(p.id, p.name);
+      return;
+    }
+    const key = `${p.id}|${p.unit}`;
+    const existing = measured.get(key);
+    measured.set(key, {
+      id: p.id,
+      name: p.name,
+      unit: p.unit,
+      amount: (existing ? existing.amount : 0) + p.amount,
     });
   });
 
@@ -407,8 +576,8 @@ function buildShoppingList() {
 function renderShoppingList() {
   const { measured, toTaste } = buildShoppingList();
   const hasAnything = measured.length > 0 || toTaste.length > 0;
-  const selectedDishNames = dishes.filter((d) => selectedIds.has(d.id)).map((d) => d.name);
-  const selectedCount = selectedIds.size;
+  const dishNames = dishes.filter((d) => selectedDishIds.has(d.id)).map((d) => d.name);
+  const comboNames = combinations.filter((c) => selectedComboIds.has(c.id)).map((c) => c.name);
   const uniqueCount = measured.length + toTaste.length;
 
   ["desktop", "mobile"].forEach((scope) => {
@@ -420,10 +589,10 @@ function renderShoppingList() {
 
     emptyHint.classList.toggle("hidden", hasAnything);
     metaEl.textContent = hasAnything
-      ? `Выбрано блюд: ${selectedCount} · уникальных позиций: ${uniqueCount}`
+      ? `Блюд: ${dishNames.length} · сочетаний: ${comboNames.length} · позиций: ${uniqueCount}`
       : "";
     namesEl.innerHTML = hasAnything
-      ? selectedDishNames.map((name) => `<span class="tag">${name}</span>`).join("")
+      ? [...dishNames, ...comboNames].map((name) => `<span class="tag">${name}</span>`).join("")
       : "";
 
     itemsEl.innerHTML = measured
@@ -466,7 +635,7 @@ function renderShoppingList() {
         } else {
           haveAmounts.set(key, total);
         }
-        saveHaveAmounts();
+        saveMap(HAVE_STORAGE_KEY, haveAmounts);
         renderShoppingList();
       });
 
@@ -476,7 +645,7 @@ function renderShoppingList() {
         input.addEventListener("input", () => {
           const value = Math.max(0, Number(input.value) || 0);
           haveAmounts.set(key, value);
-          saveHaveAmounts();
+          saveMap(HAVE_STORAGE_KEY, haveAmounts);
           const remaining = Math.max(total - value, 0);
           li.querySelector(".item-amount").textContent = `${remaining} ${li.dataset.unit}`;
           li.classList.toggle("crossed", remaining <= 0);
@@ -492,14 +661,16 @@ function renderShoppingList() {
         } else {
           toTasteDone.add(id);
         }
-        saveToTasteDone();
+        saveIdSet(TOTASTE_STORAGE_KEY, toTasteDone);
         renderShoppingList();
       });
     });
   });
 
-  document.getElementById("mobile-bar-text").textContent = `Выбрано: ${selectedCount} блюд`;
+  document.getElementById("mobile-bar-text").textContent = `Выбрано: ${selectedDishIds.size + selectedComboIds.size}`;
 }
+
+/* ---------- Setup ---------- */
 
 function setupMobileOverlay() {
   const overlay = document.getElementById("mobile-overlay");
@@ -526,15 +697,27 @@ function setupResetButtons() {
   document.getElementById("reset-shopping-mobile").addEventListener("click", resetShoppingAdjustments);
 }
 
+function setupLoadMore() {
+  document.getElementById("load-more-btn").addEventListener("click", () => {
+    visibleCount += PAGE_SIZE;
+    renderCatalog();
+  });
+}
+
 async function init() {
-  const response = await fetch("dishes.json");
-  dishes = await response.json();
+  // Оба JSON грузятся один раз при старте (это лёгкий текст). Картинки при этом
+  // запрашиваются только для карточек активного раздела и видимой страницы.
+  const [dishesRes, combosRes] = await Promise.all([fetch("dishes.json"), fetch("combinations.json")]);
+  dishes = await dishesRes.json();
+  combinations = await combosRes.json();
+  renderSectionTabs();
   renderCategoryBar();
-  renderDishList();
+  renderCatalog();
   renderShoppingList();
   setupMobileOverlay();
   setupResizeReposition();
   setupResetButtons();
+  setupLoadMore();
 }
 
 init();
