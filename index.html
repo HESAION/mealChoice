@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Meal Picker</h1>
+    <p class="subtitle">Выбери блюда — получи список покупок</p>
+  </header>
+
+  <main>
+    <section id="dish-list" class="dish-list"></section>
+
+    <section id="shopping-list" class="shopping-list">
+      <h2>Список покупок</h2>
+      <p id="shopping-empty" class="empty-hint">Выбери хотя бы одно блюдо, чтобы увидеть список покупок.</p>
+      <ul id="shopping-items" class="shopping-items"></ul>
+      <ul id="shopping-to-taste" class="shopping-to-taste"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
